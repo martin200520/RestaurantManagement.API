@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="RestaurantManagement.Data/RestaurantManagement.Data.csproj" />
+  <Project Path="RestaurantManagement.Service/RestaurantManagement.Service.csproj" />
+  <Project Path="RestaurantManagement.Web/RestaurantManagement.Web.csproj" />
+</Solution>
