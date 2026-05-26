@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using RestaurantManagement.Data.Entities;
+using RestaurantManagement.Data.Exception;
 using RestaurantManagement.Service.Abstract;
 using RestaurantManagement.Web.ViewModels;
 
@@ -43,11 +44,11 @@ namespace RestaurantManagement.Web.Controllers
                 await _restaurantService.AddRestaurantAsync(restaurant);
                 return Ok("Restaurant added successfully.");
             }
-            catch (ArgumentNullException ex)
+            catch (ArgumentException ex)
             {
                 return BadRequest(ex.Message);
             }
-            catch (InvalidOperationException ex)
+            catch (UnknownServerException ex)
             {
                 return StatusCode(500, ex.Message);
             }
@@ -66,7 +67,7 @@ namespace RestaurantManagement.Web.Controllers
             {
                 return BadRequest(ex.Message);
             }
-            catch (InvalidOperationException ex)
+            catch (RestaurantNotFoundException ex)
             {
                 return NotFound(ex.Message);
             }
@@ -85,7 +86,7 @@ namespace RestaurantManagement.Web.Controllers
             {
                 return BadRequest(ex.Message);
             }
-            catch (InvalidOperationException ex)
+            catch (RestaurantNotFoundException ex)
             {
                 return NotFound(ex.Message);
             }

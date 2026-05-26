@@ -2,6 +2,7 @@
 using RestaurantManagement.Data.Abstract;
 using RestaurantManagement.Data.Context;
 using RestaurantManagement.Data.Entities;
+using RestaurantManagement.Data.Exception;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -21,17 +22,17 @@ namespace RestaurantManagement.Data.Concrete
         {
             if (player == null)
             {
-                throw new ArgumentNullException("Cannot add a null player.");
+                throw new ArgumentException("Cannot add a null player.");
             }
             
             if (string.IsNullOrWhiteSpace(player.Name))
             {
-                throw new ArgumentNullException("Player name cannot be null or empty.");
+                throw new ArgumentException("Player name cannot be null or empty.");
             }
 
             if (player.PrimaryAddress == null)
             {
-                throw new ArgumentNullException("Player primary address cannot be null.");
+                throw new ArgumentException("Player primary address cannot be null.");
             }
 
             try
@@ -51,9 +52,9 @@ namespace RestaurantManagement.Data.Concrete
 
                 await _context.SaveChangesAsync();
             }
-            catch (Exception ex)
+            catch (System.Exception ex)
             {
-                throw new ArgumentException($"An error occurred while adding the player: {ex.Message}");
+                throw new UnknownServerException($"An error occurred while trying to add the player: {ex.Message}");
             }
         }
 
@@ -66,14 +67,14 @@ namespace RestaurantManagement.Data.Concrete
             
             if (await _context.Players.AnyAsync(p => p.Id.ToString() == playerId) == false)
             {
-                throw new InvalidOperationException("Player not found.");
+                throw new PlayerNotFoundException("Player not found.");
             }
 
             foreach (var restaurantId in restaurantIds)
             {
                 if (await _context.Restaurants.AnyAsync(r => r.Id.ToString() == restaurantId) == false)
                 {
-                    throw new InvalidOperationException("Restaurant not found.");
+                    throw new RestaurantNotFoundException("Restaurant not found.");
                 }
             }
 
@@ -91,14 +92,14 @@ namespace RestaurantManagement.Data.Concrete
 
             if (await _context.Players.AnyAsync(p => p.Id.ToString() == playerId) == false)
             {
-                throw new InvalidOperationException("Player not found.");
+                throw new PlayerNotFoundException("Player not found.");
             }
 
             foreach (var restaurantId in restaurantIds)
             {
                 if (await _context.Restaurants.AnyAsync(r => r.Id.ToString() == restaurantId) == false)
                 {
-                    throw new InvalidOperationException("Restaurant not found.");
+                    throw new RestaurantNotFoundException("Restaurant not found.");
                 }
             }
 
@@ -117,7 +118,7 @@ namespace RestaurantManagement.Data.Concrete
             if ((await _context.Players.AnyAsync(p => p.Name.ToLower().Contains(playerFirstName.ToLower())) == false) &&
                 (await _context.Players.AnyAsync(p => p.Name.ToLower().Contains(playerLastName.ToLower())) == false))
             {
-                throw new InvalidOperationException($"No players found with {playerFirstName} First or {playerLastName} Last name.");
+                throw new PlayerNotFoundException($"No players found with {playerFirstName} First or {playerLastName} Last name.");
             }
 
             var players = await _context.Players
@@ -137,7 +138,7 @@ namespace RestaurantManagement.Data.Concrete
 
             if (await _context.Players.AnyAsync(p => p.Name.ToLower() == playerName.ToLower()) == false)
             {
-                throw new InvalidOperationException($"No players found with {playerName} name.");
+                throw new PlayerNotFoundException($"No players found with {playerName} name.");
             }
 
             var players = await _context.Players.Where(p => p.Name.ToLower() == playerName.ToLower())

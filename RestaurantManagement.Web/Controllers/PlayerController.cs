@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using RestaurantManagement.Data.Entities;
+using RestaurantManagement.Data.Exception;
 using RestaurantManagement.Service.Abstract;
 using RestaurantManagement.Web.ViewModels;
 
@@ -70,9 +71,13 @@ namespace RestaurantManagement.Web.Controllers
                 await _playerService.AddPlayerAsync(player);
                 return Ok();
             }
-            catch (Exception ex)
+            catch (ArgumentException ex)
             {
                 return BadRequest(ex.Message);
+            }
+            catch (UnknownServerException ex)
+            {
+                return StatusCode(500, ex.Message);
             }
         }
 
@@ -89,7 +94,11 @@ namespace RestaurantManagement.Web.Controllers
             {
                 return BadRequest(ex.Message);
             }
-            catch (InvalidOperationException ex)
+            catch (RestaurantNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (PlayerNotFoundException ex)
             {
                 return NotFound(ex.Message);
             }
@@ -108,7 +117,11 @@ namespace RestaurantManagement.Web.Controllers
             {
                 return BadRequest(ex.Message);
             }
-            catch (InvalidOperationException ex)
+            catch (RestaurantNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (PlayerNotFoundException ex)
             {
                 return NotFound(ex.Message);
             }
@@ -127,7 +140,7 @@ namespace RestaurantManagement.Web.Controllers
             {
                 return BadRequest(ex.Message);
             }
-            catch (InvalidOperationException ex)
+            catch (PlayerNotFoundException ex)
             {
                 return NotFound(ex.Message);
             }
@@ -146,7 +159,7 @@ namespace RestaurantManagement.Web.Controllers
             {
                 return BadRequest(ex.Message);
             }
-            catch (InvalidOperationException ex)
+            catch (PlayerNotFoundException ex)
             {
                 return NotFound(ex.Message);
             }
@@ -165,7 +178,7 @@ namespace RestaurantManagement.Web.Controllers
             {
                 return BadRequest(ex.Message);
             }
-            catch (InvalidOperationException ex)
+            catch (PlayerNotFoundException ex)
             {
                 return NotFound(ex.Message);
             }

@@ -2,6 +2,7 @@
 using RestaurantManagement.Data.Abstract;
 using RestaurantManagement.Data.Context;
 using RestaurantManagement.Data.Entities;
+using RestaurantManagement.Data.Exception;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -21,17 +22,17 @@ namespace RestaurantManagement.Data.Concrete
         {
             if (restaurant == null)
             {
-                throw new ArgumentNullException("Cannot add a null restaurant.");
+                throw new ArgumentException("Cannot add a null restaurant.");
             }
 
             if (restaurant.Address == null)
             {
-                throw new ArgumentNullException("Restaurant address cannot be null.");
+                throw new ArgumentException("Restaurant address cannot be null.");
             }
 
             if (string.IsNullOrWhiteSpace(restaurant.Name))
             {
-                throw new ArgumentNullException("Restaurant name cannot be null or empty.");
+                throw new ArgumentException("Restaurant name cannot be null or empty.");
             }
 
             try
@@ -40,9 +41,9 @@ namespace RestaurantManagement.Data.Concrete
                 await _context.Addresses.AddAsync(restaurant.Address);
                 await _context.SaveChangesAsync();
             }
-            catch (Exception ex)
+            catch (System.Exception ex)
             {
-                throw new InvalidOperationException($"An error occurred while adding the restaurant: {ex.Message}");
+                throw new UnknownServerException($"An error occurred while adding the restaurant: {ex.Message}");
             }
         }
 
@@ -55,7 +56,7 @@ namespace RestaurantManagement.Data.Concrete
 
             if (await _context.Restaurants.AnyAsync(r => r.Name.ToLower() == restaurantName.ToLower()) == false)
             {
-                throw new InvalidOperationException($"No restaurant found with name {restaurantName}.");
+                throw new RestaurantNotFoundException($"No restaurant found with name {restaurantName}.");
             }
 
             if (includeMembershipPlayers)
