@@ -4,6 +4,7 @@ using RestaurantManagement.Data.Concrete;
 using RestaurantManagement.Data.Context;
 using RestaurantManagement.Service.Abstract;
 using RestaurantManagement.Service.Concrete;
+using RestaurantManagement.Web.ExceptionHandlers;
 
 namespace RestaurantManagement.Web
 {
@@ -24,7 +25,15 @@ namespace RestaurantManagement.Web
 
             builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();
+
+            // Register Swagger services
             builder.Services.AddSwaggerGen();
+
+            // Register custom exception handlers
+            builder.Services.AddExceptionHandler<ArgumentExceptionHandler>();
+            builder.Services.AddExceptionHandler<NotFoundExceptionHandler>();
+            builder.Services.AddExceptionHandler<UnknownExceptionHandler>();
+            builder.Services.AddProblemDetails();
 
             var app = builder.Build();
 
@@ -41,6 +50,7 @@ namespace RestaurantManagement.Web
                 app.UseSwaggerUI();
             }
 
+            app.UseExceptionHandler(_ => { });
             app.UseHttpsRedirection();
             app.UseAuthorization();
             app.MapControllers();
