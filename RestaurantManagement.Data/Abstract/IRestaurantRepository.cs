@@ -8,6 +8,6 @@ namespace RestaurantManagement.Data.Abstract
     public interface IRestaurantRepository
     {
         Task AddRestaurantAsync(Restaurant restaurant);
-        Task<Restaurant[]> SearchRestaurantsByNameAsync(string restaurantName);
+        Task<Restaurant[]> SearchRestaurantsByNameAsync(string restaurantName, bool includeMembershipPlayers = false);
     }
 }

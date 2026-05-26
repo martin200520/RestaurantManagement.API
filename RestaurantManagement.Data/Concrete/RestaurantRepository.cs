@@ -46,7 +46,7 @@ namespace RestaurantManagement.Data.Concrete
             }
         }
 
-        public async Task<Restaurant[]> SearchRestaurantsByNameAsync(string restaurantName)
+        public async Task<Restaurant[]> SearchRestaurantsByNameAsync(string restaurantName, bool includeMembershipPlayers = false)
         {
             if (string.IsNullOrWhiteSpace(restaurantName))
             {
@@ -58,8 +58,15 @@ namespace RestaurantManagement.Data.Concrete
                 throw new InvalidOperationException($"No restaurant found with name {restaurantName}.");
             }
 
+            if (includeMembershipPlayers)
+            {
                 return await _context.Restaurants.Where(r => r.Name.ToLower() == restaurantName.ToLower())
-                        .Include(r => r.MembershipPlayers).ToArrayAsync();
+                                .Include(r => r.MembershipPlayers).ToArrayAsync(); 
+            }
+            else
+            {
+                return await _context.Restaurants.Where(r => r.Name.ToLower() == restaurantName.ToLower()).ToArrayAsync();
+            }
         }
     }
 }

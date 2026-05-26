@@ -144,6 +144,7 @@ namespace RestaurantManagement.Data.Concrete
                 .Include(p => p.FavoriteRestaurants)
                 .Include(p => p.MembershipRestaurants)
                 .ToArrayAsync();
+
             return players;
         }
     }

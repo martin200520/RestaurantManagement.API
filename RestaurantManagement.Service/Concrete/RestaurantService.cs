@@ -24,7 +24,7 @@ namespace RestaurantManagement.Service.Concrete
 
         public async Task<RestaurantMembers[]> GetRestaurantMembersOlderThanAsync(string restaurantName, int age)
         {
-            var restaurants = await _restaurantRepository.SearchRestaurantsByNameAsync(restaurantName);
+            var restaurants = await _restaurantRepository.SearchRestaurantsByNameAsync(restaurantName, true);
             var restaurantMembers = new RestaurantMembers[restaurants.Length];
 
             for (int i = 0; i < restaurants.Length; i++)
